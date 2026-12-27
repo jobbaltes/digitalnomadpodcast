@@ -137,7 +137,7 @@ def episode(ep, i):
 <ol class="lessons">{items}</ol>
 {f'<p class="chips">More about {chips}</p>' if chips else ''}
 {free(free_for(ep), ep['slug'])}
-<p class="follow">New videos come out every week. <a data-c="YouTube" href="{YT}?sub_confirmation=1">Subscribe on YouTube</a> or <a data-c="Instagram" href="{IG}">follow the shorts on Instagram</a>.</p>
+<p class="follow">Want to hear the next one first? <a data-c="YouTube" href="{YT}?sub_confirmation=1">Subscribe on YouTube</a> or <a data-c="Instagram" href="{IG}">follow the shorts on Instagram</a>.</p>
 </article>
 {engine(ep['slug'])}
 <section class="wrap"><h2>Watch next</h2><div class="grid">{''.join(card(x) for x in same)}</div></section>"""
@@ -212,9 +212,9 @@ def build():
     page("/episodes", "All episodes of the Digital Nomad Podcast, with lessons", f"All {len(EPS)} episodes with the lessons written out: founders, freelancers, salespeople and creators on running a business from abroad.", f"""<section class="wrap first"><h1>All episodes</h1>
 <p class="sub">Every episode has a page with the lessons and the moments they were said.</p><div class="grid">{''.join(card(x, 'h2') for x in talks)}</div></section>
 {f'<section class="wrap"><h2>Only me and the camera</h2><div class="grid">{"".join(card(x) for x in rest)}</div></section>' if rest else ''}{engine('episodes')}""", ld(SERIES, HOST, crumbs(("Episodes", "/episodes"))))
-    n = sum(len(x["lessons"]) for x in EPS)
+    n = sum(any(t in TOPICS for t in l["topics"]) for x in EPS for l in x["lessons"])  # only what the topic pages show
     page("/lessons", f"{n} business lessons from the Digital Nomad Podcast", "Business lessons from people who work while they travel, sorted by question: clients, pricing, starting, working abroad, partners and hard times.", f"""<section class="wrap first"><h1>What do you want to know?</h1>
-<p class="sub">{n} lessons from {len(guests)} guests and my own videos. Pick your question, and every lesson takes you to the moment it was said.</p>{topic_cards()}</section>{engine('lessons')}""", ld(SERIES, HOST, crumbs(("Lessons", "/lessons"))))
+<p class="sub">{n} lessons from {len(guests)} guests and my own videos. Pick your question, and every lesson takes you to the moment it was said. The rest is on the episode pages.</p>{topic_cards()}</section>{engine('lessons')}""", ld(SERIES, HOST, crumbs(("Lessons", "/lessons"))))
     for i, ep in enumerate(EPS): episode(ep, i)
     for t in TOPICS: topic(t)
     if PLACES: page("/places", "Digital nomad places: Bali, Chiang Mai, Lisbon and more", "What living and working in Bali, Chiang Mai, Lisbon, Da Nang and other nomad places is really like, by someone who stayed there.", f"""<section class="wrap first"><h1>Where should you go?</h1>
