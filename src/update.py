@@ -135,6 +135,7 @@ def add(v, publish):
     eps = json.load(open(DATA)); ep = read(v, eps)
     json.dump(sorted(eps + [ep], key=lambda e: e["date"], reverse=True), open(DATA, "w"), indent=1, ensure_ascii=False)
     json.dump(sorted(set(json.load(open(SEEN))) | {v}), open(SEEN, "w"), indent=0)
+    if publish and ep["kind"] == "talk": subprocess.run([sys.executable, HERE + "/feed.py"], timeout=3600)  # audio for Spotify and Apple; a failure there never stops the page, main() tries again
     try:
         subprocess.run([sys.executable, HERE + "/build.py", "--check"], check=True, timeout=300)
         if publish: git("add", "-A"); git("commit", "-q", "-m", f"New: {ep['title']}\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>")
@@ -166,6 +167,9 @@ def main(ids):
     for v in ids:
         try: add(v, auto)
         except (ValueError, OSError, subprocess.SubprocessError) as x: failed += 1; print(v, "failed, tried again tomorrow:", x, flush=True)
+    if auto and not failed and any(e["kind"] == "talk" and "audio" not in e for e in json.load(open(DATA))):  # an earlier download failed
+        subprocess.run([sys.executable, HERE + "/feed.py"], timeout=7200); subprocess.run([sys.executable, HERE + "/build.py", "--check"], check=True, timeout=300)
+        if git("status", "--porcelain"): git("add", "-A"); git("commit", "-q", "-m", "Podcast audio")
     if auto: git("push", "-q")  # also sends what an earlier run could not
     if auto and len(ids) > failed: ping(120)
     print(datetime.date.today(), len(ids), "new,", failed, "failed")

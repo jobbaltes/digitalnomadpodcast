@@ -73,7 +73,7 @@ def ld(*graph):
 
 
 HOST = {"@type": "Person", "@id": "https://jobbaltes.com/#job", "name": "Job Baltes", "url": "https://jobbaltes.com/", "sameAs": ["https://www.linkedin.com/in/jobbaltes/", "https://www.youtube.com/@jobbaltes", "https://www.instagram.com/job.baltes/"]}
-SERIES = {"@type": "PodcastSeries", "@id": SITE + "/#podcast", "name": "Digital Nomad Podcast", "alternateName": "Digital Nomad Podcast with Job Baltes", "url": SITE + "/", "image": SITE + "/img/icon-512.png", "inLanguage": "en",
+SERIES = {"@type": "PodcastSeries", "@id": SITE + "/#podcast", "name": "Digital Nomad Podcast", "alternateName": "Digital Nomad Podcast with Job Baltes", "webFeed": SITE + "/feed.xml", "url": SITE + "/", "image": SITE + "/img/icon-512.png", "inLanguage": "en",
           "description": "Conversations with people who run a business while they travel, hosted by Job Baltes.", "author": {"@id": "https://jobbaltes.com/#job"}, "sameAs": [YT, IG]}
 crumbs = lambda *c: {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + p} for i, (n, p) in enumerate(c)]}
 
@@ -104,6 +104,7 @@ def page(path, title, desc, body, data="", og="/img/og.jpg", robots=""):
 <link rel="icon" type="image/png" href="/img/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Digital Nomad Podcast" href="/feed.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Digital Nomad Podcast">
 <meta property="og:title" content="{e(title)}">
@@ -332,6 +333,7 @@ def build():
     last = max(x["date"] for x in EPS)
     mod = {url(x): max(x["date"], REWORKED) for x in EPS}
     open(ROOT + "/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{mod.get(u, max(last, REWORKED))}</lastmod></url>\n" for u in URLS) + "</urlset>\n")
+    feed()
     talks = [x for x in EPS if x["kind"] != "place"]
     open(ROOT + "/llms.txt", "w").write(f"""# Digital Nomad Podcast
 
@@ -347,7 +349,30 @@ Prices are what Job paid or saw in the month of the video. Every answer and less
         + "\n## Talks\n" + "".join(f"- [{x['title']}]({SITE}{url(x)}), {name(x)}, {month(x['date'])}: {x['intro']}\n" for x in talks))
 
 
+def feed():
+    """feed.xml for Spotify, Apple and the rest: every talk that has audio (feed.py). They look here themselves for new episodes."""
+    stamp = lambda d: datetime.datetime.fromisoformat(d + "T08:00:00+00:00").strftime("%a, %d %b %Y %H:%M:%S +0000")
+    yes = lambda b: "true" if b else "false"
+    shows = [x for x in EPS if "audio" in x]
+    items = "".join(f"""<item><title>{e(x['title'] + (' | ' + x['guest'] if x['guest'] and x['guest'] not in x['title'] else ''))}</title><link>{SITE}{url(x)}</link><guid isPermaLink="false">{x['id']}</guid><pubDate>{stamp(x['date'])}</pubDate>
+<description>{e(x['intro'] + chr(10) + chr(10) + 'All lessons with their times: ' + SITE + url(x))}</description>
+<enclosure url="{SITE}/audio/{x['id']}.mp3" length="{x['audio']['bytes']}" type="audio/mpeg"/><itunes:duration>{x['audio']['seconds']}</itunes:duration><itunes:explicit>{yes(x['audio']['explicit'])}</itunes:explicit><itunes:episodeType>full</itunes:episodeType></item>
+""" for x in shows)
+    open(ROOT + "/feed.xml", "w").write(f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>Digital Nomad Podcast with Job Baltes</title><link>{SITE}/</link><language>en</language><copyright>Job Baltes</copyright>
+<atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Honest talks with people who run a business while they travel: how they get clients, what they charge, and what went wrong. Hosted by Job Baltes, from wherever he is.</description>
+<itunes:author>Job Baltes</itunes:author><itunes:owner><itunes:name>Job Baltes</itunes:name><itunes:email>info@jobbaltes.com</itunes:email></itunes:owner>
+<itunes:image href="{SITE}/img/podcast-cover.jpg"/><itunes:category text="Business"><itunes:category text="Entrepreneurship"/></itunes:category><itunes:category text="Society &amp; Culture"><itunes:category text="Places &amp; Travel"/></itunes:category>
+<itunes:explicit>{yes(any(x['audio']['explicit'] for x in shows))}</itunes:explicit><itunes:type>episodic</itunes:type>
+{items}</channel></rss>
+""")
+
+
 def check():
+    import xml.etree.ElementTree as ET
+    assert len(ET.parse(ROOT + "/feed.xml").findall("channel/item")) == sum("audio" in x for x in EPS)
     pages = {("/" if f == "index.html" else "/" + f[:-5]): open(os.path.join(ROOT, f)).read() for f in ["index.html"] + [os.path.relpath(p, ROOT) for p in glob.glob(ROOT + "/**/*.html", recursive=True) if not p.endswith("/index.html")]}
     titles = Counter()
     for p, h in pages.items():

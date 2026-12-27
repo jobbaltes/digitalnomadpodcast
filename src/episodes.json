@@ -295,7 +295,12 @@
      "clients"
     ]
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 34355036,
+   "seconds": 2863,
+   "explicit": false
+  }
  },
  {
   "id": "IHPbM8tbLxU",
@@ -432,7 +437,12 @@
     "moment": "3 Exits. Zero Courses. I Don't Read.",
     "topics": []
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 39030431,
+   "seconds": 3252,
+   "explicit": false
+  }
  },
  {
   "id": "fuHJN3oEXgs",
@@ -498,7 +508,12 @@
      "when-it-gets-hard"
     ]
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 53925556,
+   "seconds": 4494,
+   "explicit": false
+  }
  },
  {
   "id": "mQO_Af22KbE",
@@ -551,7 +566,12 @@
     "moment": "His Biggest Fear Is Being Alive but Not Living",
     "topics": []
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 22475800,
+   "seconds": 1873,
+   "explicit": false
+  }
  },
  {
   "id": "lyycdEBtKSU",
@@ -1755,7 +1775,12 @@
      "clients"
     ]
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 33466350,
+   "seconds": 2789,
+   "explicit": false
+  }
  },
  {
   "id": "AOXgJhnX4ak",
@@ -1834,7 +1859,12 @@
     "moment": "Our Ugly Canva Ad Beat the Designer",
     "topics": []
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 53276988,
+   "seconds": 4440,
+   "explicit": false
+  }
  },
  {
   "id": "cYxVMemyEy8",
@@ -2205,7 +2235,12 @@
     "moment": "Bitcoin mining explained with 30 croissants",
     "topics": []
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 40696835,
+   "seconds": 3391,
+   "explicit": false
+  }
  },
  {
   "id": "XdVgoYSvMZw",
@@ -2246,7 +2281,12 @@
     "moment": "Why Your Money Buys Less Every Year",
     "topics": []
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 35548414,
+   "seconds": 2962,
+   "explicit": false
+  }
  },
  {
   "id": "H-TGazsok5M",
@@ -2729,7 +2769,12 @@
     "moment": "Why I Would Not Buy an Expensive Car",
     "topics": []
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 12292120,
+   "seconds": 1024,
+   "explicit": false
+  }
  },
  {
   "id": "gpXkX2_9l0o",
@@ -2916,7 +2961,12 @@
     "moment": "Shut Up About What You're Building",
     "topics": []
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 32737220,
+   "seconds": 2728,
+   "explicit": false
+  }
  },
  {
   "id": "QX5WThwFj1w",
@@ -3070,7 +3120,12 @@
     "moment": "Follow your dreams, but build for your customers",
     "topics": []
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 44848737,
+   "seconds": 3737,
+   "explicit": false
+  }
  },
  {
   "id": "NEp9VCcqJWU",
@@ -3218,7 +3273,12 @@
      "working-from-anywhere"
     ]
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 55254353,
+   "seconds": 4604,
+   "explicit": false
+  }
  },
  {
   "id": "tyW5BD6kQp8",
@@ -3385,7 +3445,12 @@
     "moment": "Why he waited so long to work for himself",
     "topics": []
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 57103196,
+   "seconds": 4759,
+   "explicit": false
+  }
  },
  {
   "id": "Db8TyE3be8Y",
@@ -3531,7 +3596,12 @@
      "team-and-partners"
     ]
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 61012472,
+   "seconds": 5084,
+   "explicit": false
+  }
  },
  {
   "id": "zOqwNPcDcb4",
@@ -3669,7 +3739,12 @@
      "working-from-anywhere"
     ]
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 35695744,
+   "seconds": 2975,
+   "explicit": false
+  }
  },
  {
   "id": "ziZGxGtx3dQ",
@@ -3749,7 +3824,12 @@
      "when-it-gets-hard"
     ]
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 42373269,
+   "seconds": 3531,
+   "explicit": false
+  }
  },
  {
   "id": "qPLpvMfWel4",
@@ -3801,7 +3881,12 @@
      "pricing"
     ]
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 53241880,
+   "seconds": 4437,
+   "explicit": false
+  }
  },
  {
   "id": "Sock5QExPqc",
@@ -3916,7 +4001,12 @@
     "moment": "YouTube Gave Him Confidence He Never Knew He Had",
     "topics": []
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 37226102,
+   "seconds": 3102,
+   "explicit": false
+  }
  },
  {
   "id": "vfXgnGU6uhw",
@@ -3980,7 +4070,12 @@
     "moment": "One Simple Video Took Him From 6K to 60K Followers",
     "topics": []
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 66877171,
+   "seconds": 5573,
+   "explicit": false
+  }
  },
  {
   "id": "ECwlUi6q2_c",
@@ -4154,7 +4249,12 @@
      "pricing"
     ]
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 46822967,
+   "seconds": 3902,
+   "explicit": false
+  }
  },
  {
   "id": "2USiIflKSO8",
@@ -4212,7 +4312,12 @@
      "when-it-gets-hard"
     ]
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 50878634,
+   "seconds": 4240,
+   "explicit": false
+  }
  },
  {
   "id": "9zwRpMAYVbw",
@@ -4274,7 +4379,12 @@
     "moment": "He Quit as a Top Stockbroker at 29. Here's Why",
     "topics": []
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 33554435,
+   "seconds": 2796,
+   "explicit": false
+  }
  },
  {
   "id": "AHXEteej5Yc",
@@ -4340,7 +4450,12 @@
     "moment": "He Worked 10 Hours and Lost to the Guy at the Beach",
     "topics": []
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 48024495,
+   "seconds": 4002,
+   "explicit": false
+  }
  },
  {
   "id": "zZA0XAF4r28",
@@ -4483,7 +4598,12 @@
      "working-from-anywhere"
     ]
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 47244583,
+   "seconds": 3937,
+   "explicit": false
+  }
  },
  {
   "id": "bB5Hh_ZOv7I",
@@ -4531,7 +4651,12 @@
     "moment": "You Can't Just Do Your Tasks Anymore",
     "topics": []
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 34179806,
+   "seconds": 2848,
+   "explicit": false
+  }
  },
  {
   "id": "u5MGw-AyOMQ",
@@ -4597,7 +4722,12 @@
      "pricing"
     ]
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 67670249,
+   "seconds": 5639,
+   "explicit": false
+  }
  },
  {
   "id": "Eda-BIq8B1g",
@@ -4665,7 +4795,12 @@
      "team-and-partners"
     ]
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 60911222,
+   "seconds": 5076,
+   "explicit": false
+  }
  },
  {
   "id": "diLqnfqFAN8",
@@ -4729,7 +4864,12 @@
      "when-it-gets-hard"
     ]
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 43931839,
+   "seconds": 3661,
+   "explicit": false
+  }
  },
  {
   "id": "_djnReXuNyM",
@@ -4767,7 +4907,12 @@
     "moment": "The Self-Help Trap: You Read Everything and Do Nothing",
     "topics": []
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 28705063,
+   "seconds": 2392,
+   "explicit": false
+  }
  },
  {
   "id": "pHw1heXQvxk",
@@ -4844,7 +4989,12 @@
      "working-from-anywhere"
     ]
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 56132067,
+   "seconds": 4678,
+   "explicit": false
+  }
  },
  {
   "id": "jIwCYbUHwCQ",
@@ -4880,7 +5030,12 @@
      "working-from-anywhere"
     ]
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 18287222,
+   "seconds": 1524,
+   "explicit": false
+  }
  },
  {
   "id": "daU0KQMTTrg",
@@ -4944,7 +5099,12 @@
      "team-and-partners"
     ]
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 49655163,
+   "seconds": 4138,
+   "explicit": false
+  }
  },
  {
   "id": "RGiQXCyTZdc",
@@ -5108,7 +5268,12 @@
     "moment": "It's okay to be a jack of all trades",
     "topics": []
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 21577396,
+   "seconds": 1798,
+   "explicit": false
+  }
  },
  {
   "id": "SFSsqnXvM7w",
@@ -5176,7 +5341,12 @@
     "moment": "It Already Exists. Make It Anyway.",
     "topics": []
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 40058298,
+   "seconds": 3338,
+   "explicit": false
+  }
  },
  {
   "id": "zDR2XWmEATs",
@@ -5221,7 +5391,12 @@
     "moment": "What a Night in the Jungle Taught Him",
     "topics": []
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 65212649,
+   "seconds": 5434,
+   "explicit": false
+  }
  },
  {
   "id": "mOsFSDXrNM4",
@@ -5275,7 +5450,12 @@
      "starting"
     ]
    }
-  ]
+  ],
+  "audio": {
+   "bytes": 29396577,
+   "seconds": 2450,
+   "explicit": false
+  }
  },
  {
   "id": "kaapB2byOzw",

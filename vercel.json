@@ -4,6 +4,7 @@
   "outputDirectory": ".",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [{ "source": "/audio/:file", "destination": "https://github.com/jobbaltes/digitalnomadpodcast/releases/download/audio/:file", "permanent": false }],
   "headers": [
     { "source": "/(.*)", "headers": [
       { "key": "X-Content-Type-Options", "value": "nosniff" },
