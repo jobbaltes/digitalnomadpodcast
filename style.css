@@ -116,3 +116,4 @@ footer nav a{padding:6px 0}
 .quote{margin:24px 0;padding:4px 0 4px 20px;border-left:4px solid #ff8c1a}
 .quote p{font-size:1.15rem;font-weight:600;margin:0 0 8px}
 .quote cite{font-style:normal;opacity:.75}
+.note{margin:20px 0;padding:14px 18px;border-left:4px solid #ff8c1a;color:var(--soft)}
