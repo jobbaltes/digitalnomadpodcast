@@ -52,16 +52,20 @@
     if (!a) return;
     if (a.dataset.c) hit("cta", a.dataset.c);
     if (!box || ev.metaKey || ev.ctrlKey || ev.shiftKey || !(a.dataset.t || box.contains(a))) return;
-    ev.preventDefault();
+    ev.preventDefault(); play(box, a);
+  });
+  function play(box, a) {
     document.querySelectorAll(".lessons .on").forEach(function (l) { l.classList.remove("on"); });
-    if (a.dataset.t) a.closest("li").classList.add("on"); // which lesson you are hearing
+    if (a.closest && a.closest("li")) a.closest("li").classList.add("on"); // which lesson you are hearing
     var f = document.createElement("iframe");
     f.src = "https://www.youtube-nocookie.com/embed/" + box.dataset.v + "?autoplay=1&rel=0&start=" + (a.dataset.t || 0);
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.title = document.querySelector("h1").textContent;
     f.referrerPolicy = "strict-origin-when-cross-origin";
     box.replaceChildren(f);
     box.scrollIntoView({ block: "center" });
-  });
+  }
+  var from = q.get("t"), video = document.querySelector(".player"); // Google's key moments and the Bali page link to ?t=seconds
+  if (video && /^\d{1,5}$/.test(from || "")) play(video, document.querySelector('.lessons a[data-t="' + from + '"]') || { dataset: { t: from } });
 })();
 
 // All episodes: 5 on a page, with search and tabs. Everything is in the HTML, so Google and visitors without JavaScript get the full list.

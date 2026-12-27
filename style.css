@@ -80,6 +80,7 @@ section.first{padding-top:52px}
 .lessons li{counter-increment:n;position:relative;padding:22px 0 22px 58px;border-bottom:1px solid var(--line)}
 .lessons li::before{content:counter(n);position:absolute;left:0;top:19px;font-weight:800;font-size:1.6rem;color:var(--orange);line-height:1.2}
 .lessons li:target,.lessons .on{background:#ff8c1a1f}
+.qa li{padding-left:0}.qa li::before{content:none}.qa p{color:var(--text)}
 .lessons h2,.lessons h3{font-size:1.2rem;font-weight:700;letter-spacing:0;line-height:1.35;text-wrap:pretty}
 .lessons p{margin-top:8px;color:var(--soft)}
 .at{display:inline-flex;gap:12px;align-items:baseline;margin-top:6px;padding:6px 0;color:var(--soft);text-decoration:none}
@@ -150,7 +151,7 @@ html:not(.js) .bar{margin-top:28px}
 .grid{grid-template-columns:1fr}.topics{grid-template-columns:1fr}
 .engine{grid-template-columns:1fr;gap:24px}.engine img{width:120px}.engine .more{margin-left:0;display:block;margin-top:8px}
 .ask{grid-template-columns:1fr}.ask>img{width:110px;margin:0 auto -64px}
-.lessons li{padding-left:42px}.steps li{padding-left:44px}
+.lessons:not(.qa) li{padding-left:42px}.steps li{padding-left:44px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
