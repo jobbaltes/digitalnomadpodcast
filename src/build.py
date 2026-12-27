@@ -37,7 +37,7 @@ SEARCH = {  # the page title in Google: the words people type
     "when-it-gets-hard": "What to do when your business gets hard",
 }
 REWORKED = "2026-12-27"  # the day all pages last changed (sitemap)
-REGIONS = [("bali", "canggu"), ("lisbon",), ("da-nang",), ("chiang-mai", "phuket", "koh-phangan", "bangkok"), ("lisbon", "valencia", "istanbul", "bansko"), ("bali", "canggu", "da-nang", "chiang-mai", "phuket", "koh-phangan", "bangkok")]
+REGIONS = [("bali", "canggu"), ("lisbon", "madeira"), ("da-nang",), ("chiang-mai", "phuket", "koh-phangan", "bangkok"), ("lisbon", "valencia", "istanbul", "bansko"), ("bali", "canggu", "da-nang", "chiang-mai", "phuket", "koh-phangan", "bangkok")]
 FREE = {  # one free thing per page, the closest to what someone just listened to
     "sales-call": ("/get/sales-call", "Want to be calmer on your sales calls?", "Yes, send me the Sales Call Framework"),
     "stack": ("/get/stack", "Want to see the 5 tools I run my business on?", "Yes, send me the free guide"),
@@ -287,7 +287,7 @@ def build():
 {places}
 {engine('home').replace('class="paper"', 'class="glow"')}
 <section class="wrap host"><h2>What is the Digital Nomad Podcast?</h2>
-<p>The Digital Nomad Podcast is a free podcast in English, hosted by Job Baltes since {month(min(x['date'] for x in EPS))}. It has {len(EPS)} episodes: talks with {len(guests)} guests about clients, prices and working from abroad, and {len(PLACES)} videos about living in places like Bali, Lisbon, Chiang Mai and Da Nang. New episodes come out on YouTube.</p>
+<p>The Digital Nomad Podcast is a free podcast in English, hosted by Job Baltes. It has {len(EPS)} episodes: talks with {len(guests)} guests about clients, prices and working from abroad, and {len(PLACES)} videos about living in places like Bali, Lisbon, Chiang Mai and Da Nang. The rest is about my own life and business on the road. New episodes come out on YouTube.</p>
 <h2>Who is asking the questions?</h2>
 <p>I'm Job, from the Netherlands. I film the podcast wherever I am. I've been broke in a nice place, so I don't only ask about the good months.</p>
 <p>My paid work is the <a data-c="jobbaltes.com" href="{job('/', 'home-host')}">Content Engine</a>, a system I set up on your own laptop, so people keep seeing you, also when you're busy with clients.</p></section>""", ld(SERIES, HOST, {"@type": "WebSite", "@id": SITE + "/#website", "name": "Digital Nomad Podcast", "alternateName": ["DNP", "digitalnomadpodcast.com"], "url": SITE + "/", "inLanguage": "en", "publisher": {"@id": SITE + "/#org"}},
@@ -335,7 +335,7 @@ def build():
     talks = [x for x in EPS if x["kind"] != "place"]
     open(ROOT + "/llms.txt", "w").write(f"""# Digital Nomad Podcast
 
-> The Digital Nomad Podcast with Job Baltes is a free English podcast about living and working abroad. {len(EPS)} episodes: talks with {len(guests)} guests who run a business while they travel, and {len(PLACES)} first-hand videos about living in nomad places, with what they cost.
+> The Digital Nomad Podcast with Job Baltes is a free English podcast about living and working abroad. {len(EPS)} episodes: talks with {len(guests)} guests who run a business while they travel, and {len(PLACES)} first-hand videos about living in nomad places, with what they cost, and videos about Job's own life and business on the road.
 
 Host: Job Baltes, from the Netherlands (https://jobbaltes.com). Watch: {YT}. Not the same show as other podcasts with "digital nomad" in the name.
 Prices are what Job paid or saw in the month of the video. Every answer and lesson has the time it is said in the video.
