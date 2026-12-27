@@ -512,7 +512,7 @@
   "audio": {
    "bytes": 53925556,
    "seconds": 4494,
-   "explicit": false
+   "explicit": true
   }
  },
  {
@@ -570,7 +570,7 @@
   "audio": {
    "bytes": 22475800,
    "seconds": 1873,
-   "explicit": false
+   "explicit": true
   }
  },
  {
@@ -1779,7 +1779,7 @@
   "audio": {
    "bytes": 33466350,
    "seconds": 2789,
-   "explicit": false
+   "explicit": true
   }
  },
  {
@@ -1863,7 +1863,7 @@
   "audio": {
    "bytes": 53276988,
    "seconds": 4440,
-   "explicit": false
+   "explicit": true
   }
  },
  {
@@ -2239,7 +2239,7 @@
   "audio": {
    "bytes": 40696835,
    "seconds": 3391,
-   "explicit": false
+   "explicit": true
   }
  },
  {
@@ -2965,7 +2965,7 @@
   "audio": {
    "bytes": 32737220,
    "seconds": 2728,
-   "explicit": false
+   "explicit": true
   }
  },
  {
@@ -3828,7 +3828,7 @@
   "audio": {
    "bytes": 42373269,
    "seconds": 3531,
-   "explicit": false
+   "explicit": true
   }
  },
  {
@@ -3885,7 +3885,7 @@
   "audio": {
    "bytes": 53241880,
    "seconds": 4437,
-   "explicit": false
+   "explicit": true
   }
  },
  {
@@ -4253,7 +4253,7 @@
   "audio": {
    "bytes": 46822967,
    "seconds": 3902,
-   "explicit": false
+   "explicit": true
   }
  },
  {
@@ -4316,7 +4316,7 @@
   "audio": {
    "bytes": 50878634,
    "seconds": 4240,
-   "explicit": false
+   "explicit": true
   }
  },
  {
@@ -4383,7 +4383,7 @@
   "audio": {
    "bytes": 33554435,
    "seconds": 2796,
-   "explicit": false
+   "explicit": true
   }
  },
  {
@@ -4454,7 +4454,7 @@
   "audio": {
    "bytes": 48024495,
    "seconds": 4002,
-   "explicit": false
+   "explicit": true
   }
  },
  {
@@ -4602,7 +4602,7 @@
   "audio": {
    "bytes": 47244583,
    "seconds": 3937,
-   "explicit": false
+   "explicit": true
   }
  },
  {
@@ -4655,7 +4655,7 @@
   "audio": {
    "bytes": 34179806,
    "seconds": 2848,
-   "explicit": false
+   "explicit": true
   }
  },
  {
@@ -4726,7 +4726,7 @@
   "audio": {
    "bytes": 67670249,
    "seconds": 5639,
-   "explicit": false
+   "explicit": true
   }
  },
  {
@@ -4799,7 +4799,7 @@
   "audio": {
    "bytes": 60911222,
    "seconds": 5076,
-   "explicit": false
+   "explicit": true
   }
  },
  {
@@ -4911,7 +4911,7 @@
   "audio": {
    "bytes": 28705063,
    "seconds": 2392,
-   "explicit": false
+   "explicit": true
   }
  },
  {
@@ -4993,7 +4993,7 @@
   "audio": {
    "bytes": 56132067,
    "seconds": 4678,
-   "explicit": false
+   "explicit": true
   }
  },
  {
@@ -5272,7 +5272,7 @@
   "audio": {
    "bytes": 21577396,
    "seconds": 1798,
-   "explicit": false
+   "explicit": true
   }
  },
  {
@@ -5454,7 +5454,7 @@
   "audio": {
    "bytes": 29396577,
    "seconds": 2450,
-   "explicit": false
+   "explicit": true
   }
  },
  {

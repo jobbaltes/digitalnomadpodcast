@@ -4,13 +4,13 @@
   python3 src/feed.py --test   self-check
 The feed links to digitalnomadpodcast.com/audio/<id>.mp3, which vercel.json forwards to GitHub: free, and we can move later
 without losing a listener. shortcut: GitHub has no listener statistics, Spotify and Apple show those in their own dashboards."""
-import glob, json, os, subprocess, sys, tempfile
+import glob, html, json, os, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__)); DATA = HERE + "/episodes.json"
 REPO, TAG = "jobbaltes/digitalnomadpodcast", "audio"
 os.environ["PATH"] = f"{os.path.expanduser('~')}/.local/bin:/opt/homebrew/bin:/usr/local/bin:" + os.environ.get("PATH", "")
-swears = lambda captions: "[ __ ]" in captions.replace("\u00a0", " ")  # how YouTube writes a swear word; Apple wants those episodes marked
+swears = lambda captions: "[ __ ]" in html.unescape(captions).replace("\u00a0", " ")  # how YouTube writes a swear word; Apple wants those episodes marked
 
 
 def run(*a, t=3600): return subprocess.run(a, check=True, capture_output=True, text=True, timeout=t).stdout
@@ -43,5 +43,5 @@ def main():
 
 
 if __name__ == "__main__":
-    if "--test" in sys.argv: assert swears("what the [\u00a0__\u00a0] is") and not swears("a [music] b"); print("test ok")
+    if "--test" in sys.argv: assert swears("what the [&nbsp;__&nbsp;] is") and not swears("a [music] b"); print("test ok")
     else: sys.exit(1 if main() else 0)
