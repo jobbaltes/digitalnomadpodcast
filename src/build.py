@@ -7,7 +7,7 @@ import datetime, glob, html, io, json, os, re, sys, urllib.request
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://digitalnomadpodcast.com"
+SITE = "https://www.digitalnomadpodcast.com"  # www is the main address in Vercel (Domains); never redirect it here too: that loops
 YT = "https://www.youtube.com/channel/UCGuTxZ7lqeH_eWMyeaqEBEw"
 IG = "https://www.instagram.com/digital.nomad.podcast/"
 EPS = json.load(open(os.path.join(ROOT, "src/episodes.json")))
