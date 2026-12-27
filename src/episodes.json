@@ -2120,6 +2120,16 @@
     "q": "Is Koh Phangan good for digital nomad community?",
     "a": "Not for me. I met mostly spiritual people, party people and backpackers. If you want to find other nomads, I'd choose Lisbon, Bansko, Bali or Chiang Mai.",
     "t": 388
+   },
+   {
+    "q": "Is Koh Phangan expensive for a digital nomad?",
+    "a": "I think it is affordable for most people. For a moderate lifestyle I estimated €1,700 a month. With more comfort or a bit of luxury, I estimated €1,900 a month.",
+    "t": 590
+   },
+   {
+    "q": "How much is a scooter rental in Koh Phangan?",
+    "a": "I rented a bike for 150 baht a day, which is roughly €4. That works out to about €120 to €130 a month for transport.",
+    "t": 549
    }
   ],
   "lessons": [
@@ -2909,6 +2919,13 @@
      "starting"
     ]
    }
+  ],
+  "answers": [
+   {
+    "q": "How do you become a digital nomad with no experience?",
+    "a": "I say you start by learning a skill set. If you have no skills yet, I say ask a company if you can work for free until you are good enough to earn money. I did this too, and I started in sales.",
+    "t": 1071
+   }
   ]
  },
  {
@@ -2999,6 +3016,11 @@
     "q": "What is the town of Bansko like?",
     "a": "Small and calm, with beautiful nature around it. You meet the same people again and again, which makes it easy to get to know them.",
     "t": 885
+   },
+   {
+    "q": "Is a digital nomad conference in Bansko worth going to?",
+    "a": "Yes, it was worth it for me. Bansko was a blast and I met new people. It felt less like a conference and more like a festival. I was not that hyped about the talks, but the networking was good.",
+    "t": 867
    }
   ],
   "lessons": [
@@ -4118,6 +4140,11 @@
     "q": "Is Da Nang a good place for digital nomads?",
     "a": "For me, yes. It is a quiet place to get work done, and on weekends you have beaches, mountains and street food close by.",
     "t": 496
+   },
+   {
+    "q": "Is there a digital nomad community in Da Nang?",
+    "a": "I can only speak about my co-working space. The owners organize events and spend a lot of time on the community side. I did not talk about a wider nomad scene in the city.",
+    "t": 223
    }
   ],
   "lessons": [
