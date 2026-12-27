@@ -135,7 +135,7 @@ def episode(ep, i):
 <p class="meta">{kicker} · {day(ep['date'])} · {round(ep['seconds'] / 60)} minutes</p>
 <div class="player" data-v="{ep['id']}"><a data-c="Play video" href="{watch}"><img src="/img/{ep['id']}.webp" width="640" height="360" alt="Watch: {e(ep['title'])}" fetchpriority="high"><span class="play" aria-hidden="true"></span></a></div>
 <p class="lead">{e(ep['intro'])}</p>
-{f'<p class="note">{e(guest)} is a former business partner of mine. We no longer work together. Do you want help with something you hear in this talk? Go to <a data-c="jobbaltes.com" href="{job("/", ep["slug"])}">jobbaltes.com</a>.</p>' if guest in FORMER else ''}
+{f'<p class="note">{e(guest)} is a former business partner of mine. Do you want help with something you hear in this talk? Go to <a data-c="jobbaltes.com" href="{job("/", ep["slug"])}">jobbaltes.com</a>.</p>' if guest in FORMER else ''}
 <h2>{len(ep['lessons'])} lessons from this {'talk' if guest else 'video'}</h2>
 <p class="hint">Click a time to hear it in the video.</p>
 <ol class="lessons">{items}</ol>
