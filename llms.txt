@@ -1,0 +1,63 @@
+# Digital Nomad Podcast
+
+> Conversations with people who run a business while they travel, hosted by Job Baltes. Every episode page lists the lessons with timestamps.
+
+## Episodes
+- [28 businesses later: AI doesn't fix your business, it amplifies it](https://digitalnomadpodcast.com/episodes/joe-che-28-businesses): Joe Che
+- [3 exits by 27: most people shouldn't be an entrepreneur](https://digitalnomadpodcast.com/episodes/jordan-calderon-3-exits): Jordan Calderon
+- [Dead for minutes: what I saw on the other side](https://digitalnomadpodcast.com/episodes/ryan-nurse-second-chance): Ryan Nurse
+- [Business is a game: why success can make you feel worse](https://digitalnomadpodcast.com/episodes/rich-business-is-a-game): Rich
+- [I lived in Bali for 6 months: here's everything nobody tells you before you move](https://digitalnomadpodcast.com/episodes/living-in-bali-6-months-honest-guide): Job Baltes
+- [Lisbon vs Bali: Where should you build your business from?](https://digitalnomadpodcast.com/episodes/lisbon-vs-bali-build-business): Job Baltes
+- [POV: Living in Chiang Mai as a 23-year-old digital nomad for 1 month](https://digitalnomadpodcast.com/episodes/living-in-chiang-mai-digital-nomad): Job Baltes
+- [POV: Living in Phuket as a 23-year-old digital nomad for 10 days](https://digitalnomadpodcast.com/episodes/living-in-phuket-digital-nomad-guide): Job Baltes
+- [The best spots to work, train & eat in Bali, Canggu (2025-2026)](https://digitalnomadpodcast.com/episodes/best-places-work-train-eat-canggu): Job Baltes
+- [Is Bali still worth it as a nomad entrepreneur 2026](https://digitalnomadpodcast.com/episodes/is-bali-worth-it-nomad-entrepreneur): Job Baltes
+- [How a 23-year-old founded a 50K/month agency in Bali](https://digitalnomadpodcast.com/episodes/andrei-breha-50k-agency): Andrei Breha
+- [From factory worker to $10K/month in Bali](https://digitalnomadpodcast.com/episodes/michael-whittaker-factory-to-10k): Michael Whittaker
+- [POV: Living in Koh Phangan as a 22-year-old digital nomad for 3 weeks](https://digitalnomadpodcast.com/episodes/living-in-koh-phangan-digital-nomad): Job Baltes
+- [How waste becomes wealth](https://digitalnomadpodcast.com/episodes/dusan-matuska-waste-into-bitcoin): Dusan Matuska
+- [Leaving everything in France to teach Bitcoin in El Salvador](https://digitalnomadpodcast.com/episodes/quentin-ehrenmann-el-salvador): Quentin Ehrenmann
+- [POV: Living in Bangkok as a 22-year-old digital nomad for 1 week!](https://digitalnomadpodcast.com/episodes/living-in-bangkok-as-digital-nomad): Job Baltes
+- [Bali vs Lisbon vs Da Nang: best nomad spots 2025](https://digitalnomadpodcast.com/episodes/bali-vs-lisbon-vs-da-nang-nomads): Job Baltes
+- [POV: Living in Istanbul as a 22-year-old digital nomad for 1 week!](https://digitalnomadpodcast.com/episodes/living-in-istanbul-digital-nomad-week): Job Baltes
+- [How I built wealth while being homeless and remote](https://digitalnomadpodcast.com/episodes/job-baltes-wealth-while-homeless): Job Baltes
+- [POV: Nomad-entrepreneur in Valencia: 6 big Q2 2025 lessons](https://digitalnomadpodcast.com/episodes/nomad-entrepreneur-lessons-valencia-q2-2025): Job Baltes
+- [What we learned after 6 months in business](https://digitalnomadpodcast.com/episodes/fabio-vitto-first-six-months): Fabio Vitto
+- [Nomad conference Bansko: How it really looks like!](https://digitalnomadpodcast.com/episodes/nomad-conference-bansko-what-to-expect): Job Baltes
+- [From pilot to startups to Bitcoin](https://digitalnomadpodcast.com/episodes/jordi-llonch-pilot-to-startups): Jordi Llonch
+- [Starting a business with zero plan](https://digitalnomadpodcast.com/episodes/stephan-milacek-zero-plan): Stephan Milacek
+- [POV: Living in Lisbon as a 22-year-old digital nomad for 1.5 months](https://digitalnomadpodcast.com/episodes/living-in-lisbon-digital-nomad-cost): Job Baltes
+- [From homeless to Chief Risk Officer at Revolut](https://digitalnomadpodcast.com/episodes/gene-yoshida-homeless-to-revolut): Gene Yoshida
+- [Build a plane while flying it](https://digitalnomadpodcast.com/episodes/louise-larsen-sales-without-pressure): Louise Radoor Larsen
+- [Nomads are changing the world](https://digitalnomadpodcast.com/episodes/goncalo-hall-nomad-villages): Gonçalo Hall
+- [Why online courses fail](https://digitalnomadpodcast.com/episodes/anton-verkooijen-online-courses): Anton Verkooijen
+- [How fitness nearly broke Manon Kuin](https://digitalnomadpodcast.com/episodes/manon-kuin-brand-deals): Manon Kuin
+- [How Prince Havens built a YouTube career from scratch](https://digitalnomadpodcast.com/episodes/prince-havens-youtube-career): Prince Havens
+- [Why Alfredo Bozalongo left the soccer dream behind](https://digitalnomadpodcast.com/episodes/alfredo-bozalongo-after-soccer): Alfredo Bozalongo
+- [POV: Living in Da Nang as a 22-year-old digital nomad for 3 weeks](https://digitalnomadpodcast.com/episodes/living-in-da-nang-digital-nomad): Job Baltes
+- [The real cost of freedom](https://digitalnomadpodcast.com/episodes/colin-gallagher-real-cost-of-freedom): Colin Gallagher
+- [The truth about building real resilience](https://digitalnomadpodcast.com/episodes/ash-james-green-resilience): Ash James Green
+- [From bread salesman to stockbroker](https://digitalnomadpodcast.com/episodes/thomas-johansson-bread-to-stockbroker): Thomas Johansson
+- [The truth about trading for freedom](https://digitalnomadpodcast.com/episodes/gabriel-gervai-trading-for-freedom): Gabriel Gervai
+- [How I built an AI business while travelling](https://digitalnomadpodcast.com/episodes/jard-blokzijl-ai-business): Jard Blokzijl
+- [The solopreneur system that scales](https://digitalnomadpodcast.com/episodes/agnes-solopreneur-system): Agnes
+- [How travel transformed his life](https://digitalnomadpodcast.com/episodes/raymond-hanemaaijer-travel): Raymond Hanemaaijer
+- [From broke to $33K/month](https://digitalnomadpodcast.com/episodes/andrei-breha-broke-to-33k): Andrei Breha
+- [From broke to business class](https://digitalnomadpodcast.com/episodes/amir-amora-broke-to-business-class): Amir Amora
+- [I quit my job and flew to Turkey](https://digitalnomadpodcast.com/episodes/martin-binder-quit-my-job): Martin Binder
+- [Mastering remote work and business growth](https://digitalnomadpodcast.com/episodes/erik-van-duijn-freelancing): Erik van Duijn
+- [Walking away from stability](https://digitalnomadpodcast.com/episodes/elli-walking-away-from-stability): Elli
+- [From 9-to-5 to global freedom](https://digitalnomadpodcast.com/episodes/robin-steyvers-9-to-5-to-freedom): Robin Steyvers
+- [The power of being a jack of all trades](https://digitalnomadpodcast.com/episodes/manon-jongejan-jack-of-all-trades): Manon Jongejan
+- [Lessons from 15 years in ads](https://digitalnomadpodcast.com/episodes/popy-nardini-15-years-in-ads): Roberto "Popy" Nardini
+- [The untold story of building a $12 billion telecom company](https://digitalnomadpodcast.com/episodes/rodrigo-valente-correa-telecom): Rodrigo Valente Correa
+- [From high school dropout to entrepreneur](https://digitalnomadpodcast.com/episodes/max-den-haan-dropout-to-entrepreneur): Max den Haan
+
+## Lessons by question
+- [How do you get clients?](https://digitalnomadpodcast.com/lessons/clients)
+- [What should you charge?](https://digitalnomadpodcast.com/lessons/pricing)
+- [How do you start a business?](https://digitalnomadpodcast.com/lessons/starting)
+- [How do you work from anywhere?](https://digitalnomadpodcast.com/lessons/working-from-anywhere)
+- [Who should you work with?](https://digitalnomadpodcast.com/lessons/team-and-partners)
+- [What do you do when it gets hard?](https://digitalnomadpodcast.com/lessons/when-it-gets-hard)

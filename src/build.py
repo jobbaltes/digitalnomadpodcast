@@ -1,0 +1,271 @@
+"""episodes.json -> the whole site as static HTML in the repo root (Vercel serves it, no build step there).
+
+  python3 src/build.py          write every page, sitemap, llms.txt; downloads missing thumbnails
+  python3 src/build.py --check  the same, then test links, titles and structured data
+Copy lives here, episode content in episodes.json (new ones are added by update.py)."""
+import datetime, glob, html, io, json, os, re, sys, urllib.request
+from collections import Counter
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = "https://digitalnomadpodcast.com"
+YT = "https://www.youtube.com/channel/UCGuTxZ7lqeH_eWMyeaqEBEw"
+IG = "https://www.instagram.com/digital.nomad.podcast/"
+EPS = json.load(open(os.path.join(ROOT, "src/episodes.json")))
+e = lambda s: html.escape(str(s), quote=True)
+mmss = lambda t: f"{t // 3600}:{t % 3600 // 60:02d}:{t % 60:02d}" if t >= 3600 else f"{t // 60}:{t % 60:02d}"
+day = lambda d: datetime.date.fromisoformat(d).strftime("%-d %B %Y")
+url = lambda ep: f"/episodes/{ep['slug']}"
+name = lambda ep: ep["guest"] or "Job Baltes"
+job = lambda path, campaign: f"https://jobbaltes.com{path}?utm_source=dnp-site&utm_campaign={campaign}"  # shows on the dashboard as dnp-site / <page>
+
+TOPICS = {  # slug: (menu name, H1, intro)
+    "clients": ("Getting clients", "How do you get clients?", "You don't need a big following for this. Most guests started with the people already in their phone."),
+    "pricing": ("Pricing", "What should you charge?", "Almost every guest says the same thing: I asked too little for too long. This is what changed it."),
+    "starting": ("Starting out", "How do you start a business?", "What the guests would do first, and what they'd skip if they could start again."),
+    "working-from-anywhere": ("Working from anywhere", "How do you work from anywhere?", "How people asked their boss, what they gave up, and what it's like once you're there."),
+    "team-and-partners": ("Team and partners", "Who should you work with?", "Shares given away too early, friends who became employees, and the first hire."),
+    "when-it-gets-hard": ("When it gets hard", "What do you do when it gets hard?", "Every guest had a moment where stopping made more sense. This is what they did."),
+}
+FREE = {  # one free thing per page, the closest to what someone just listened to
+    "sales-call": ("/get/sales-call", "Want to be calmer on your sales calls?", "Yes, send me the Sales Call Framework"),
+    "stack": ("/get/stack", "Want to see the 5 tools I run my business on?", "Yes, send me the free guide"),
+    "book": ("/get/content-book", "Want people to know you before they talk to you?", "Yes, send me the free content book"),
+}
+
+
+def free_for(ep):
+    n = Counter(t for l in ep["lessons"] for t in l["topics"])
+    if n["clients"] + n["pricing"] >= 2: return "sales-call"
+    return "stack" if ep["kind"] == "place" or n["working-from-anywhere"] >= 2 else "book"
+
+
+def ld(*graph):
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": list(graph)}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
+HOST = {"@type": "Person", "@id": "https://jobbaltes.com/#job", "name": "Job Baltes", "url": "https://jobbaltes.com/", "sameAs": ["https://www.linkedin.com/in/jobbaltes/", "https://www.youtube.com/@jobbaltes", "https://www.instagram.com/job.baltes/"]}
+SERIES = {"@type": "PodcastSeries", "@id": SITE + "/#podcast", "name": "Digital Nomad Podcast", "url": SITE + "/", "image": SITE + "/img/icon.png",
+          "description": "Conversations with people who run a business while they travel, hosted by Job Baltes.", "author": {"@id": "https://jobbaltes.com/#job"}, "sameAs": [YT, IG]}
+crumbs = lambda *c: {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + p} for i, (n, p) in enumerate(c)]}
+
+
+def page(path, title, desc, body, data="", og="/img/og.jpg", robots=""):
+    assert len(desc) <= 175, (path, len(desc))
+    nav = "".join(f'<a href="{h}"{" aria-current=page" if path == h else ""}>{t}</a>' for h, t in (("/episodes", "Episodes"), ("/lessons", "Lessons"), ("/places", "Places"), ("/how-its-made", "How it's made")) if h != "/places" or PLACES)
+    doc = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">{robots}
+<link rel="canonical" href="{SITE}{path if path != '/' else '/'}">
+<link rel="icon" type="image/png" href="/img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Digital Nomad Podcast">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{SITE}{path}">
+<meta property="og:image" content="{SITE}{og}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
+{data}
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><img src="/img/logo.webp" width="56" height="56" alt=""><span>Digital Nomad Podcast</span></a>
+<nav aria-label="Menu">{nav}</nav>
+</div></header>
+<main id="main">
+{body}
+</main>
+<footer><div class="wrap">
+<nav aria-label="Links"><a href="{YT}">YouTube</a><a href="{IG}">Instagram</a><a href="https://www.linkedin.com/in/jobbaltes/">LinkedIn</a><a href="{job('/', 'footer')}">jobbaltes.com</a><a href="https://jobbaltes.com/privacy">Privacy</a></nav>
+<p>Made by Job Baltes. This site counts visits without cookies.</p>
+</div></footer>
+</body>
+</html>
+"""
+    f = os.path.join(ROOT, "index.html" if path == "/" else path.strip("/") + ".html")
+    os.makedirs(os.path.dirname(f), exist_ok=True)
+    open(f, "w").write(doc)
+    if not robots: URLS.append(path)
+
+
+def card(ep, h="h3"):
+    who = f"<b>{e(ep['guest'])}</b>" if ep["guest"] else "<b>Job Baltes</b>"
+    return f"""<a class="ep" href="{url(ep)}"><img src="/img/{ep['id']}.webp" width="640" height="360" loading="lazy" alt=""><div>
+<{h}>{e(ep['title'])}</{h}><p>{who} · {round(ep['seconds'] / 60)} min · {len(ep['lessons'])} lessons</p></div></a>"""
+
+
+def engine(campaign):  # the bridge to Job's own offer: one link per page
+    return f"""<section class="paper"><div class="wrap engine">
+<img src="/img/doodle-present.webp" width="266" height="420" loading="lazy" alt="Doodle Job, the drawn version of Job">
+<div><h2>Want to see how all of this is made?</h2>
+<p>I record. The Content Engine, a system on my laptop, edits the videos, makes the shorts, plans the posts and keeps this website up to date. I set up the same system on other people's laptops.</p>
+<p>Send me one raw video of yours. In a free 30-minute demo we watch it come back edited, and you keep it.</p>
+<a class="btn" data-c="Free video edit" href="{job('/video-editing', campaign)}">Yes, I want to see my own video edited</a>
+<a class="more" href="/how-its-made">First show me how it works</a></div>
+</div></section>"""
+
+
+def free(key, campaign):
+    path, q, a = FREE[key]
+    return f'<aside class="freebie"><p><strong>{q}</strong></p><a data-c="Free: {key}" href="{job(path, campaign)}">{a}</a></aside>'
+
+
+def episode(ep, i):
+    path, guest = url(ep), ep["guest"]
+    watch = f"https://www.youtube.com/watch?v={ep['id']}"
+    items = "".join(f"""<li id="t{l['t']}"><h3>{e(l['lesson'])}</h3>
+<a class="at" data-t="{l['t']}" data-c="Play from a lesson" href="{watch}&amp;t={l['t']}s"><span>{mmss(l['t'])}</span>{e(l['moment'])}</a></li>""" for l in ep["lessons"])
+    mine = {t for l in ep["lessons"] for t in l["topics"]}
+    same = sorted((x for x in EPS if x is not ep and x["kind"] == ep["kind"]), key=lambda x: (-len(mine & {t for l in x["lessons"] for t in l["topics"]}), abs(EPS.index(x) - i)))[:3]
+    chips = "".join(f'<a href="/lessons/{t}">{TOPICS[t][0]}</a>' for t in TOPICS if t in mine)
+    kicker = f"With {e(guest)}" if guest else ("Living there" if ep["kind"] == "place" else "Job Baltes")
+    body = f"""<article class="wrap episode">
+<p class="crumb"><a href="/episodes">Episodes</a></p>
+<h1>{e(ep['title'])}</h1>
+<p class="meta">{kicker} · {day(ep['date'])} · {round(ep['seconds'] / 60)} minutes</p>
+<div class="player" data-v="{ep['id']}"><a data-c="Play video" href="{watch}"><img src="/img/{ep['id']}.webp" width="640" height="360" alt="Watch: {e(ep['title'])}" fetchpriority="high"><span class="play" aria-hidden="true"></span></a></div>
+<p class="lead">{e(ep['intro'])}</p>
+<h2>{len(ep['lessons'])} lessons from this {'talk' if guest else 'video'}</h2>
+<p class="hint">Click a time to hear it in the video.</p>
+<ol class="lessons">{items}</ol>
+{f'<p class="chips">More about {chips}</p>' if chips else ''}
+{free(free_for(ep), ep['slug'])}
+<p class="follow">New videos come out every week. <a data-c="YouTube" href="{YT}?sub_confirmation=1">Subscribe on YouTube</a> or <a data-c="Instagram" href="{IG}">follow the shorts on Instagram</a>.</p>
+</article>
+{engine(ep['slug'])}
+<section class="wrap"><h2>Watch next</h2><div class="grid">{''.join(card(x) for x in same)}</div></section>"""
+    v = {"@type": "VideoObject", "@id": SITE + path + "#video", "name": ep["title"], "description": ep["intro"], "thumbnailUrl": f"https://i.ytimg.com/vi/{ep['id']}/hqdefault.jpg", "uploadDate": ep["date"] + "T08:00:00+00:00",
+         "duration": f"PT{ep['seconds']}S", "embedUrl": f"https://www.youtube.com/embed/{ep['id']}", "url": watch,
+         "hasPart": [{"@type": "Clip", "name": l["moment"], "startOffset": l["t"], "endOffset": (ep["lessons"][n + 1]["t"] if n + 1 < len(ep["lessons"]) else ep["seconds"]), "url": f"{watch}&t={l['t']}"} for n, l in enumerate(ep["lessons"])]}
+    pod = {"@type": "PodcastEpisode", "name": ep["title"], "url": SITE + path, "datePublished": ep["date"], "description": ep["intro"], "partOfSeries": {"@id": SITE + "/#podcast"}, "associatedMedia": {"@id": SITE + path + "#video"}}
+    if guest: pod["actor"] = {"@type": "Person", "name": guest}
+    title = f"{ep['title']} | {guest}" if guest and guest not in ep["title"] else ep["title"]
+    desc = ep["intro"]
+    if len(desc) > 158: desc = desc[:158].rsplit(" ", 1)[0].rstrip(",.:") + "..."
+    page(path, title if len(title) <= 70 else ep["title"], desc, body, ld(pod, v, SERIES, HOST, crumbs(("Episodes", "/episodes"), (ep["title"], path))), f"/img/{ep['id']}.webp")
+
+
+def topic(slug):
+    nm, h1, intro = TOPICS[slug]
+    rows = [(ep, l) for ep in EPS for l in ep["lessons"] if slug in l["topics"]]
+    items = "".join(f"""<li><h2>{e(l['lesson'])}</h2><p><a href="{url(ep)}#t{l['t']}">{e(l['moment'])}</a><br>{e(name(ep))}, {mmss(l['t'])} into the {'talk' if ep['guest'] else 'video'}</p></li>""" for ep, l in rows)
+    others = "".join(f'<a href="/lessons/{t}">{TOPICS[t][0]}</a>' for t in TOPICS if t != slug)
+    who = len({name(ep) for ep, _ in rows})
+    page(f"/lessons/{slug}", f"{h1} {len(rows)} lessons from the podcast", f"{intro} {len(rows)} short lessons, each with the moment in the video."[:175], f"""<div class="wrap episode">
+<p class="crumb"><a href="/lessons">Lessons</a></p><h1>{e(h1)}</h1><p class="lead">{e(intro)}</p>
+<p class="hint">{len(rows)} lessons from {who} people. Every one links to the moment it was said.</p>
+<ol class="lessons">{items}</ol>
+{free('sales-call' if slug in ('clients', 'pricing') else 'stack' if slug == 'working-from-anywhere' else 'book', 'lessons-' + slug)}
+<p class="chips">Other subjects {others}</p></div>
+{engine('lessons-' + slug)}""", ld(SERIES, HOST, crumbs(("Lessons", "/lessons"), (nm, f"/lessons/{slug}"))))
+    return len(rows)
+
+
+def topic_cards():
+    return '<div class="topics">' + "".join(f'<a href="/lessons/{t}"><strong>{e(q)}</strong><span>{sum(t in l["topics"] for ep in EPS for l in ep["lessons"])} lessons</span></a>' for t, (_, q, _) in TOPICS.items()) + "</div>"
+
+
+def thumbs():
+    from PIL import Image
+    for ep in EPS:
+        f = os.path.join(ROOT, f"img/{ep['id']}.webp")
+        if os.path.exists(f): continue
+        for size in ("maxresdefault", "sddefault", "hqdefault"):
+            try: raw = urllib.request.urlopen(f"https://i.ytimg.com/vi/{ep['id']}/{size}.jpg", timeout=30).read()
+            except OSError: continue
+            im = Image.open(io.BytesIO(raw)).convert("RGB")
+            w, h = im.size
+            if h > w * 9 / 16 + 2: im = im.crop((0, int((h - w * 9 / 16) / 2), w, int((h + w * 9 / 16) / 2)))  # hq/sd have black bars
+            im.resize((640, 360), Image.LANCZOS).save(f, quality=78)
+            break
+        else: raise SystemExit(f"no thumbnail for {ep['id']}")
+
+
+def build():
+    for f in glob.glob(ROOT + "/episodes/*.html") + glob.glob(ROOT + "/lessons/*.html"): os.remove(f)
+    thumbs()
+    talks, guests = [x for x in EPS if x["kind"] == "talk"], {x["guest"] for x in EPS if x["guest"]}
+    new = EPS[:6] if EPS[0]["kind"] != "place" else [x for x in EPS if x["kind"] != "place"][:6]
+    places = f"""<section class="wrap"><h2>Where should I go?</h2><p class="sub">I lived and worked in these places. You hear what it costs you, not only what it looks like.</p>
+<div class="grid">{''.join(card(x) for x in PLACES[:3])}</div><p><a class="more" href="/places">All {len(PLACES)} places</a></p></section>""" if PLACES else ""
+    page("/", "Digital Nomad Podcast | What living and working abroad is really like", "Honest conversations with people who run a business while they travel, with the lessons written out per episode. Hosted by Job Baltes.", f"""<div class="wrap hero"><div>
+<h1>Thinking about living and working abroad? Hear what it's really like first.</h1>
+<p>I'm Job Baltes. In this free podcast I talk with people who run a business while they travel, and I ask what went wrong too. Every episode has its lessons written out, so you can start with the one you need.</p>
+<a class="btn" href="/episodes">Pick an episode</a> <a class="more" data-c="YouTube" href="{YT}">Or watch on YouTube</a></div>
+<img class="photo" src="/img/job.webp" width="800" height="1000" alt="Job Baltes at work at a table in the sun" fetchpriority="high"></div>
+<section class="wrap"><h2>Newest episodes</h2><div class="grid">{''.join(card(x) for x in new)}</div><p><a class="more" href="/episodes">All {len(EPS)} episodes</a></p></section>
+<section class="paper"><div class="wrap ask"><div><h2>What do you want to know?</h2><p>{len(guests)} guests, sorted by the question you came with.</p>{topic_cards()}</div>
+<img src="/img/doodle-think.webp" width="194" height="420" loading="lazy" alt="Doodle Job thinking"></div></section>
+{places}
+{engine('home').replace('class="paper"', 'class="glow"')}
+<section class="wrap host"><h2>Who is asking the questions?</h2>
+<p>I'm Job, from the Netherlands. I film the podcast wherever I am. I've been broke in a nice place, so I don't only ask about the good months.</p>
+<p>My paid work is the <a data-c="jobbaltes.com" href="{job('/', 'home-host')}">Content Engine</a>, a system I set up on your own laptop, so people keep seeing you, also when you're busy with clients.</p></section>""", ld(SERIES, HOST, {"@type": "WebSite", "name": "Digital Nomad Podcast", "url": SITE + "/"}))
+    rest = [x for x in EPS if x["kind"] == "solo"]
+    page("/episodes", "All episodes of the Digital Nomad Podcast, with lessons", f"All {len(EPS)} episodes with the lessons written out: founders, freelancers, salespeople and creators on running a business from abroad.", f"""<section class="wrap first"><h1>All episodes</h1>
+<p class="sub">Every episode has a page with the lessons and the moments they were said.</p><div class="grid">{''.join(card(x, 'h2') for x in talks)}</div></section>
+{f'<section class="wrap"><h2>Only me and the camera</h2><div class="grid">{"".join(card(x) for x in rest)}</div></section>' if rest else ''}{engine('episodes')}""", ld(SERIES, HOST, crumbs(("Episodes", "/episodes"))))
+    n = sum(len(x["lessons"]) for x in EPS)
+    page("/lessons", f"{n} business lessons from the Digital Nomad Podcast", "Business lessons from people who work while they travel, sorted by question: clients, pricing, starting, working abroad, partners and hard times.", f"""<section class="wrap first"><h1>What do you want to know?</h1>
+<p class="sub">{n} lessons from {len(guests)} guests and my own videos. Pick your question, and every lesson takes you to the moment it was said.</p>{topic_cards()}</section>{engine('lessons')}""", ld(SERIES, HOST, crumbs(("Lessons", "/lessons"))))
+    for i, ep in enumerate(EPS): episode(ep, i)
+    for t in TOPICS: topic(t)
+    if PLACES: page("/places", "Digital nomad places: Bali, Chiang Mai, Lisbon and more", "What living and working in Bali, Chiang Mai, Lisbon, Da Nang and other nomad places is really like, by someone who stayed there.", f"""<section class="wrap first"><h1>Where should you go?</h1>
+<p class="sub">I stayed in all of these places and worked from them. Prices and visa rules change, so check those before you book.</p><div class="grid">{''.join(card(x, 'h2') for x in PLACES)}</div></section>{engine('places')}""", ld(SERIES, HOST, crumbs(("Places", "/places"))))
+    page("/how-its-made", "How this podcast is made, from recording to post", "I record, and a system on my laptop edits the video, makes the shorts, plans the posts and updates this site. See how it works.", f"""<div class="wrap episode">
+<h1>I record. The rest happens on my laptop.</h1>
+<p class="lead">Most people record something good and then leave it on their phone, because editing is a day of work. I built a system for that part, the Content Engine. It runs on my laptop, and I can set it up on yours.</p>
+<ol class="steps">
+<li><h2>I talk</h2><p>A guest, a camera and an hour. That's the part I like, and the part nobody can do for me.</p></li>
+<li><h2>The engine edits</h2><p>It cuts out the silences and mistakes, matches the colours, and adds captions, drawings and B-roll in my own style.</p></li>
+<li><h2>One talk becomes many posts</h2><p>The best moments become shorts. The same talk also turns into carousels and LinkedIn posts.</p></li>
+<li><h2>It gets planned and counted</h2><p>Posts go out on their own day. I see which ones bring people in, and make more of those.</p></li>
+<li><h2>This website writes itself</h2><p>A new video on the channel gets its own page here, with the lessons and the times. You're looking at the result.</p></li>
+</ol>
+<img class="wide" src="/img/doodle-workshop.webp" width="1280" height="800" loading="lazy" alt="Job teaching a workshop, with Doodle Job helping">
+<h2>Does it work for you too?</h2>
+<p class="lead">I set it up on your own laptop, together with you. After that you record, and you tell it in normal words what to make.</p>
+<blockquote class="quote"><p>"By the end of the onboarding I had just recorded a random selfie video, and it did all the editing. I was just sitting here chatting."</p><cite>Sarah Rapp, founder of Global Human</cite></blockquote>
+<p>Want to see it first? Send me one raw video from your phone. In a free 30-minute demo we watch it come back edited, and you keep the video. If you want the system after that, I tell you what it costs. If not, you still have your video.</p>
+<p><a class="btn" data-c="Free video edit" href="{job('/video-editing', 'how-its-made')}">Yes, I want to see my own video edited</a></p>
+<p class="follow">Not ready for that? <a data-c="AI roadmap" href="{job('/ai-report', 'how-its-made')}">Talk to my AI for 5 minutes and get 3 next steps for your business.</a></p>
+</div>""", ld(SERIES, HOST, crumbs(("How it's made", "/how-its-made"))))
+    page("/404", "This page took a different flight", "This page doesn't exist.", f"""<div class="wrap lost"><img src="/img/doodle-shrug.webp" width="287" height="420" alt="Doodle Job shrugging"><div><h1>This page took a different flight.</h1>
+<p>Try the <a href="/episodes">episodes</a> or the <a href="/lessons">lessons</a>.</p></div></div>""", robots='\n<meta name="robots" content="noindex">')
+    last = max(x["date"] for x in EPS)
+    mod = {url(x): x["date"] for x in EPS}
+    open(ROOT + "/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{mod.get(u, last)}</lastmod></url>\n" for u in URLS) + "</urlset>\n")
+    open(ROOT + "/llms.txt", "w").write("# Digital Nomad Podcast\n\n> Conversations with people who run a business while they travel, hosted by Job Baltes. Every episode page lists the lessons with timestamps.\n\n## Episodes\n" + "".join(f"- [{x['title']}]({SITE}{url(x)}): {name(x)}\n" for x in EPS) + "\n## Lessons by question\n" + "".join(f"- [{q}]({SITE}/lessons/{t})\n" for t, (_, q, _) in TOPICS.items()))
+
+
+def check():
+    pages = {("/" if f == "index.html" else "/" + f[:-5]): open(os.path.join(ROOT, f)).read() for f in ["index.html"] + [os.path.relpath(p, ROOT) for p in glob.glob(ROOT + "/**/*.html", recursive=True) if not p.endswith("/index.html")]}
+    titles = Counter()
+    for p, h in pages.items():
+        assert h.count("<h1") == 1, (p, "h1")
+        t = re.search("<title>(.*?)</title>", h).group(1); titles[t] += 1
+        assert "\u2014" not in h, (p, "long dash")
+        for link in re.findall(r'(?:href|src)="(/[^"]*)"', h):
+            path, _, frag = link.partition("#")
+            assert path in pages or os.path.exists(ROOT + path), (p, "dead link", link)
+            if frag: assert f'id="{frag}"' in pages[path], (p, "dead anchor", link)
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h): json.loads(block)
+    assert max(titles.values()) == 1, [t for t, c in titles.items() if c > 1]
+    assert len({x["slug"] for x in EPS}) == len(EPS) == len({x["id"] for x in EPS})
+    for x in EPS: assert all(0 <= l["t"] < x["seconds"] and set(l["topics"]) <= set(TOPICS) for l in x["lessons"]) and len(x["lessons"]) >= 3, x["slug"]
+    print(len(pages), "pages ok,", len(URLS), "in the sitemap,", sum(len(x["lessons"]) for x in EPS), "lessons")
+
+
+EPS.sort(key=lambda x: x["date"], reverse=True)
+PLACES = [x for x in EPS if x["kind"] == "place"]
+URLS = []
+if __name__ == "__main__":
+    build()
+    if "--check" in sys.argv: check()
