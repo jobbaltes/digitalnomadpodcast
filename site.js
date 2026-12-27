@@ -12,6 +12,41 @@
     } catch (e) { /* counting never breaks the page */ }
   }
   hit("view");
+
+  // Newsletter: the form above the footer, and once the same form as a small card (never covers the page, so Google is fine with it).
+  var NEWS = "https://extnjnmadbzwehddprvl.supabase.co/functions/v1/optin", form = document.querySelector(".news form");
+  function remember(v) { try { localStorage.setItem("dnp_news", v); } catch (e) { /* private mode */ } }
+  function resting() { try { var v = localStorage.getItem("dnp_news"); return v === "in" || Date.now() - (+v || 0) < 30 * 864e5; } catch (e) { return true; } }
+  function wire(f, where, done) {
+    f.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var input = f.elements.email, msg = f.querySelector(".msg"), btn = f.querySelector("button"), email = input.value.trim().toLowerCase();
+      if (f.elements.website.value) return; // a bot filled the hidden field
+      input.setCustomValidity(""); input.removeAttribute("aria-invalid"); msg.className = "msg";
+      if (!/^[a-z0-9._+\-]{1,64}@[a-z0-9.\-]{1,190}\.[a-z]{2,24}$/.test(email)) { msg.textContent = "Check your email address, something is missing."; msg.className = "msg bad"; input.setAttribute("aria-invalid", "true"); input.focus(); return; }
+      btn.disabled = true; msg.textContent = "One moment...";
+      fetch(NEWS, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: email, funnel: "newsletter", source: "utm:dnp-site/" + (location.pathname.split("/").pop() || "home") + " from:" + where }) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); hit("optin", "newsletter " + where); remember("in"); f.classList.add("done"); msg.textContent = "You're in. The next email comes to " + email + "."; if (done) done(); })
+        .catch(function () { btn.disabled = false; msg.textContent = "That didn't work. Try again in a minute."; msg.className = "msg bad"; });
+    });
+  }
+  if (form) {
+    wire(form, "page");
+    var card, seen = false, band = document.querySelector(".news");
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (x) { seen = x[0].isIntersecting; if (card) card.classList.toggle("away", seen); }).observe(band);
+    var close = function () { if (card) { card.remove(); card = null; } };
+    var open = function () {
+      if (card || seen || resting() || document.querySelector(".player iframe") || (document.activeElement && document.activeElement.matches("input"))) return;
+      card = document.createElement("aside"); card.className = "card-news"; card.setAttribute("aria-labelledby", "card-h");
+      card.innerHTML = '<button type="button" class="x" aria-label="Close"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>' + band.querySelector(".wrap").innerHTML.replace(/news-(h|e|m)/g, "card-$1");
+      document.body.appendChild(card); remember(Date.now()); hit("cta", "Newsletter card shown");
+      card.querySelector(".x").addEventListener("click", close);
+      wire(card.querySelector("form"), "card", function () { setTimeout(close, 6000); });
+    };
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") close(); });
+    var late = false; setTimeout(function () { late = true; }, 12000); // reading first, then the question
+    addEventListener("scroll", function () { if (late && !card && scrollY > (document.documentElement.scrollHeight - innerHeight) * 0.4) open(); }, { passive: true });
+  }
   document.addEventListener("click", function (ev) {
     var a = ev.target.closest && ev.target.closest("a"), box = document.querySelector(".player");
     if (!a) return;

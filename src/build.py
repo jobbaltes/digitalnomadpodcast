@@ -52,6 +52,14 @@ SERIES = {"@type": "PodcastSeries", "@id": SITE + "/#podcast", "name": "Digital 
 crumbs = lambda *c: {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + p} for i, (n, p) in enumerate(c)]}
 
 
+def signup():  # -> edge function optin -> CRM + beehiiv ("Job Baltes Writes"); site.js also shows it once as a small card
+    return """<section class="news"><div class="wrap"><div><h2 id="news-h">Want to follow the journey?</h2>
+<p>Every week I send one email about what I'm building, what worked and what flopped, so we grow together.</p></div>
+<form novalidate><label for="news-e">Your email address</label><div class="field"><input id="news-e" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@example.com" aria-describedby="news-m"><button class="btn">Yes, send me the emails</button></div>
+<input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="msg" id="news-m" role="status"></p><p class="small">One email a week. Stop with one click. <a href="https://jobbaltes.com/privacy">Privacy</a></p></form></div></section>"""
+
+
 def page(path, title, desc, body, data="", og="/img/og.jpg", robots=""):
     assert len(desc) <= 175, (path, len(desc))
     nav = "".join(f'<a href="{h}"{" aria-current=page" if path == h else " aria-current=true" if path.startswith(h + "/") else ""}>{t}</a>' for h, t in (("/episodes", "Episodes"), ("/lessons", "Lessons"), ("/places", "Places"), ("/how-its-made", "How it's made")) if h != "/places" or PLACES)
@@ -64,6 +72,7 @@ def page(path, title, desc, body, data="", og="/img/og.jpg", robots=""):
 <meta name="description" content="{e(desc)}">{robots}
 <link rel="canonical" href="{SITE}{path if path != '/' else '/'}">
 <meta name="robots" content="max-image-preview:large">
+<meta name="google-site-verification" content="38lSwlChXGAHgCOx04i5E1SGeZhOR4OsfmbBnmbLKNA">
 <meta name="theme-color" content="#120d0a">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="/img/icon-192.png" sizes="192x192">
@@ -90,6 +99,7 @@ def page(path, title, desc, body, data="", og="/img/og.jpg", robots=""):
 </div></header>
 <main id="main">
 {body}
+{signup() if path not in ("/how-its-made", "/404") else ""}
 </main>
 <footer><div class="wrap">
 <nav aria-label="Links"><a href="{YT}">YouTube</a><a href="{IG}">Instagram</a><a href="https://www.linkedin.com/in/jobbaltes/">LinkedIn</a><a href="{job('/', 'footer')}">jobbaltes.com</a><a href="https://jobbaltes.com/privacy">Privacy</a></nav>
