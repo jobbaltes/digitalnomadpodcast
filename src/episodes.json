@@ -222,6 +222,13 @@
      "starting"
     ]
    }
+  ],
+  "answers": [
+   {
+    "q": "What do millionaires have in common, from 40 digital nomad podcasts?",
+    "a": "They were all very curious, and many were curious from a young age. They also wanted to be of service, worked hard, and did things that felt like play. They did not need to show off.",
+    "t": 249
+   }
   ]
  },
  {
@@ -820,6 +827,13 @@
      "when-it-gets-hard"
     ]
    }
+  ],
+  "answers": [
+   {
+    "q": "How do you meet people as a digital nomad in a new city?",
+    "a": "I go where people pay to be, like paid events, a co-working space or a more expensive gym. When I have a real talk with someone, I book a coffee chat in the calendar. I go to help them, not to pitch.",
+    "t": 493
+   }
   ]
  },
  {
@@ -1413,6 +1427,13 @@
     "moment": "Pro tip for your suitcase",
     "topics": []
    }
+  ],
+  "answers": [
+   {
+    "q": "What should a digital nomad pack for full-time travel?",
+    "a": "I pack two weeks of clothing in a medium suitcase, with packing cubes to keep it tidy. I also bring a laptop, a world charger, one cable for everything, a small backpack and a portable coffee maker.",
+    "t": 50
+   }
   ]
  },
  {
@@ -1983,6 +2004,13 @@
     "topics": [
      "starting"
     ]
+   }
+  ],
+  "answers": [
+   {
+    "q": "Is the digital nomad life lonely?",
+    "a": "Yes, it can be. Loneliness hits when it is quiet, after work in a new city where I know no one. I go to the gym, write in a journal, or call my best friend.",
+    "t": 386
    }
   ]
  },
@@ -2741,6 +2769,13 @@
      "when-it-gets-hard"
     ]
    }
+  ],
+  "answers": [
+   {
+    "q": "How do you work remotely and travel at the same time?",
+    "a": "I travel slowly. I stay at least one month in a place, or better two months, so I can build routines and get work done. I also set priorities. The work comes first, and I see the sights when it is done.",
+    "t": 655
+   }
   ]
  },
  {
@@ -2925,6 +2960,16 @@
     "q": "How do you become a digital nomad with no experience?",
     "a": "Start by learning one skill. If you can't do anything yet, ask a company if you can work for free until you're good enough to get paid. I did that too, and I started in sales.",
     "t": 1071
+   },
+   {
+    "q": "Can you travel while working remotely?",
+    "a": "Yes. I got a remote job selling marketing software as a freelancer, paid by commission. That job allowed me to travel.",
+    "t": 233
+   },
+   {
+    "q": "Is it hard to become a digital nomad?",
+    "a": "It is not difficult, but you need to put in the work. You also need to build a skill and see where your talents are. I went broke at first in sales.",
+    "t": 941
    }
   ]
  },
@@ -3224,6 +3269,13 @@
     "topics": [
      "when-it-gets-hard"
     ]
+   }
+  ],
+  "answers": [
+   {
+    "q": "What is the digital nomad lifestyle really like?",
+    "a": "It is a roller coaster. It is nice, but it is also exhausting. After six months of travel, I found that work and money are never straight, certain or clear.",
+    "t": 72
    }
   ]
  },
